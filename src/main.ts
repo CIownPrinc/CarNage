@@ -1,3 +1,4 @@
+import './net/browserValidation';
 import { Soundscape } from './audio/soundscape';
 import { Hud, showFatalError } from './hud/hud';
 import { KeyboardDriver } from './input/keyboardDriver';

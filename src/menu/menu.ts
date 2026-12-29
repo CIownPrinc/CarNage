@@ -18,6 +18,7 @@ export class Menu {
   private readonly withBots = input('with-bots');
   private readonly status = element('menu-status');
   private readonly buttons: readonly HTMLButtonElement[];
+  private isBusy = false;
 
   constructor(private readonly onChoose: (name: string, choice: MenuChoice) => void) {
     this.nameInput.value = rememberedName() ?? guestName();
@@ -50,11 +51,13 @@ export class Menu {
 
   /** Locks the buttons and shows `progress` while something is under way. Null unlocks them. */
   setBusy(progress: string | null): void {
-    for (const button of this.buttons) button.disabled = progress !== null;
+    this.isBusy = progress !== null;
+    for (const button of this.buttons) button.disabled = this.isBusy;
     this.say(progress ?? '', 'progress');
   }
 
   private choose(action: Action): void {
+    if (this.isBusy) return;
     const name = playerName.safeParse(this.nameInput.value);
     if (!name.success) {
       this.say(NAME_PROBLEM, 'problem');

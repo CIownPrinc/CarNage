@@ -25,13 +25,14 @@ export class KeyboardDriver {
   private readonly heldKeys = new Set<string>();
   private steer = 0;
 
-  constructor(target: Window) {
+  constructor(target: Pick<Window, 'addEventListener'>) {
     target.addEventListener('keydown', (event) => {
       // Typing a name or a room code must not drive the car, or lose its W, A, S, D and spaces.
       if (event.target instanceof HTMLInputElement) return;
       if (!DRIVING_KEYS.has(event.code)) return;
+      if (event.code === 'Space' && event.target instanceof HTMLButtonElement) return;
       this.heldKeys.add(event.code);
-      // Arrow keys and space would otherwise scroll the page or press the focused button.
+      // Driving keys must not scroll the page.
       event.preventDefault();
     });
     target.addEventListener('keyup', (event) => this.heldKeys.delete(event.code));

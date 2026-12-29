@@ -5,22 +5,29 @@ your spiked bumper, earn coins, buy bigger vehicles. Play solo against bots or o
 
 ## Run it
 
+Use Node.js 24 and the pnpm version pinned in `package.json`.
+
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
 Open http://localhost:5173. `pnpm dev` starts two things: the web page (Vite, port 5173) and the
 game server (port 8787) that online rooms run on. Solo play needs only the page.
 
-| Command          | What it does                                    |
-| ---------------- | ----------------------------------------------- |
-| `pnpm dev`       | Web page and game server, both with live reload |
-| `pnpm test`      | All tests                                       |
-| `pnpm typecheck` | TypeScript, strict                              |
-| `pnpm lint`      | ESLint                                          |
-| `pnpm build`     | Production build of the page into `dist/`       |
-| `pnpm start`     | Game server only (reads `.env` if present)      |
+| Command             | What it does                                    |
+| ------------------- | ----------------------------------------------- |
+| `pnpm dev`          | Web page and game server, both with live reload |
+| `pnpm test`         | All tests                                       |
+| `pnpm typecheck`    | TypeScript, strict                              |
+| `pnpm lint`         | ESLint                                          |
+| `pnpm format:check` | Verify formatting with Prettier                 |
+| `pnpm build`        | Production build of the page into `dist/`       |
+| `pnpm start`        | Game server only (reads `.env` if present)      |
+
+GitHub Actions runs formatting, lint, type checking, tests, and a production build on pull
+requests and pushes to `main`. Require the **Quality checks** status check before merging to a
+protected `main` branch.
 
 ## Controls
 
